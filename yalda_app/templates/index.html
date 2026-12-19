@@ -1,0 +1,513 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شب یلدا | جشن شب یلدا</title>
+    <style>
+        :root {
+            --yalda-red: #ff4d4d;
+            --yalda-gold: #f3e5ab;
+            --dark-bg: #520439;
+            --deep-red: #bc0808;
+            --accent-gold: #d4af37;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, var(--deep-red) 0%, var(--dark-bg) 100%);
+            color: var(--yalda-gold);
+            font-family: 'nazanin', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* background image styling */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("{% static 'images/back/background.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: var(--yalda-gold);
+            text-shadow: 0 0 20px var(--yalda-red);
+            margin-bottom: 10px;
+        }
+
+        /* Yalda Table (Items Grid) */
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #yalda-table {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .item-card {
+            width: 150px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .item-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 30%;
+            border: 2px solid var(--accent-gold);
+            object-fit: cover;
+            box-shadow: 0 0 15px var(--yalda-red);
+        }
+
+        .item-card:hover {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        .item-card p {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* MODAL STYLING (Fixed) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background: rgba(44, 0, 30, 0.9);
+            color: #ef9a19;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            max-height: 80vh;
+            box-shadow: 0 0 30px var(--yalda-red);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        #modal-title {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--deep-red);
+        }
+
+        #modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 30px;
+            background: none;
+            border: none;
+            color: #333;
+            cursor: pointer;
+            z-index: 10001;
+        }
+
+        /* RADIO PLAYER (Right side) */
+        #yalda-radio {
+            position: fixed;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(44, 0, 30, 0.9);
+            border: 2px solid #ff4d4d;
+            padding: 15px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(0, 0 0, 0.6);
+            z-index: 100;
+            width: 180px;
+        }
+
+        #yalda-radio img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 5px #ff4d4d);
+        }
+
+        #yalda-radio h3 {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            color: #ff4d4d;
+        }
+
+        .radio-btn,
+        .radio-select {
+            background: #3a0028;
+            border: 1px solid #ff4d4d;
+            color: #f3e5ab;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Tahoma', sans-serif;
+            text-align: center;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .radio-btn {
+            background: #ff4d4d;
+            color: white;
+            font-weight: bold;
+        }
+
+        .radio-btn:hover {
+            background: #ff6b6b;
+        }
+
+        /* CLOCK (Left side) */
+        #clock-wrapper {
+            position: fixed;
+            left: 30px;
+            top: 50%;
+            transform: translatey(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+        }
+
+        #clock-container {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #5c0024, #2c001e);
+            border: 6px solid #d4af37;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .clock-face {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 10px;
+            transform: translateX(-50%);
+        }
+
+        .hour-hand {
+            width: 6px;
+            height: 45px;
+            background-color: #f3e5ab;
+            z-index: 3;
+        }
+
+        .minute-hand {
+            width: 4px;
+            height: 65px;
+            background-color: #ff4d4d;
+            z-index: 2;
+        }
+
+        .second-hand {
+            width: 2px;
+            height: 75px;
+            background-color: #d4af37;
+            z-index: 1;
+        }
+
+        .center-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background-color: #d4af37;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .marker {
+            position: absolute;
+            width: 2px;
+            height: 10px;
+            background: #d4af37;
+            left: 50%;
+            transform-origin: 0 90px;
+        }
+
+        #clock-date {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #ffc400;
+            font-weight: bold;
+            text-align: center;
+            width: 200px;
+            text-shadow: 1px 1px 3px black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <header>
+        <h1>جشن شب یلدا</h1>
+        <p>شبی برای دورهمی و خاطره‌سازی</p>
+    </header>
+
+    <div class="container">
+        <div id="yalda-table">
+            <!-- کتاب حافظ -->
+            <div class="item-card" id="hafiz">
+                <img src="{% static 'images/hafez/hafez.png' %}" alt="کتاب حافظ">
+                <p>فال حافظ</p>
+            </div>
+            <!-- انار -->
+            <div class="item-card" id="pomegranate">
+                <img src="{% static 'images/back/anar.png' %}" alt="انار">
+                <p>انار</p>
+            </div>
+            <!-- آجیل -->
+            <div class="item-card" id="nuts">
+                <img src="{% static 'images/back/background_removed_image.png' %}" alt="آجیل">
+                <p>آجیل</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SINGLE MODAL -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" id="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <h2 id="modal-title">عنوان</h2>
+            </div>
+            <div id="modal-body">
+                <!-- محتوا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Radio Player -->
+    <div id="yalda-radio">
+        <h3>📻رادیو یلدا</h3>
+        <img src="{% static 'images/back/radio.png' %}" alt="radio">
+        <audio id="custom-radio" preload="auto">
+            your browser does not support the audio element.
+        </audio>
+
+        <select id="song-selector" class="radio-select" onchange="changeSong()">
+            <option value="{% static 'audio/yalda yalda.mp3' %}">آهنگ اول (یلدا یلدا)</option>
+            <option value="{% static 'audio/shab yalda.mp3' %}">آهنگ دوم (شب طولانی)</option>
+        </select>
+
+        <button class="radio-btn" onclick="togglePlayPause()">پخش / توقف</button>
+
+    </div>
+
+    <!-- Clock -->
+    <div id="clock-wrapper">
+        <div id="clock-container">
+            <div class="clock-face" id="clock-face">
+                <div class="center-dot"></div>
+                <div class="hand hour-hand" id="hour-hand"></div>
+                <div class="hand minute-hand" id="minute-hand"></div>
+                <div class="hand second-hand" id="second-hand"></div>
+            </div>
+        </div>
+        <div id="clock-date">... در حال بارگذاری</div>
+    </div>
+
+    <!-- Footer 
+    <footer
+        style="width: 100; text-align: center; padding: 100px; font-size: 20px; color: #77ff00; margin-top: auto; border-top: 1px solid rgba(0, 0, 0, 0.2); font-family: Nazanin; border: #bc0808 4px; text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);">
+        Created for 101.
+    </footer>
+    -->
+
+    <script>
+        // 1. Model Logic
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const closeBtn = document.getElementById('modal-close-btn');
+
+        function showModal() {
+            modalOverlay.style.display = 'flex';
+        }
+
+        function hideModal() {
+            modalOverlay.style.display = 'none';
+        }
+
+        closeBtn.onclick = (e) => { e.stopPropagation(); hideModal(); };
+        modalOverlay.onclick = (e) => { if (e.target === modalOverlay) hideModal(); };
+
+        document.getElementById('yalda-table').addEventListener('click', async (e) => {
+            const card = e.target.closest('.item-card');
+            if (!card) return;
+
+            const itemId = card.id;
+
+            if (itemId === 'pomegranate') {
+                modalTitle.innerText = 'پیشنهاد ویژه یلدا';
+                modalBody.innerHTML = `
+                    <img src="{% static 'images/back/anar_doon.png' %}" style="width:120px; height:120px; border-radius:10px; object-fit: cover;">
+                    <p id="delay-text" style="margin-top:15px; font-weight:bold; color:var(--yalda-red);">...</p>
+                `;
+                showModal();
+                setTimeout(() => {
+                    const txt = document.getElementById('delay-text');
+                    if (txt) txt.innerText = "داری انار می‌قُولی؟";
+                }, 2000);
+                return;
+            }
+
+            if (itemId === 'hafiz') {
+                modalTitle.innerText = 'در حال فال گرفتن از لسان‌الغیب...';
+                modalBody.innerHTML = '<p style="color: var(--accent-gold);">✨ نیت کنید... ✨</p>';
+                showModal();
+                try {
+                    const res = await fetch('/hafez-fal/');
+                    if (!res.ok) throw new Error('خطا در سرور');
+                    const data = await res.json();
+                    modalTitle.innerText = data.title;
+                    modalBody.innerHTML = data.content;
+                } catch (err) {
+                    modalTitle.innerText = 'خطا';
+                    modalBody.innerText = 'متأسفانه در دریافت فال مشکلی پیش آمد.';
+                }
+                return;
+            }
+
+            modalTitle.innerText = 'در حال خواندن...';
+            modalBody.innerHTML = '...';
+            showModal();
+            try {
+                const res = await fetch(`/api/item/${itemId}/`);
+                if (!res.ok) throw new Error('Not found');
+                const data = await res.json();
+                modalTitle.innerText = data.title;
+                modalBody.innerHTML = data.content;
+            } catch (err) {
+                modalTitle.innerText = 'خطا';
+                modalBody.innerHTML = 'محتوایی برای این شیء یافت نشد.';
+            }
+        });
+
+        // Radio Player Logic
+        const radioAudio = document.getElementById('custom-radio');
+        const songSelector = document.getElementById('song-selector');
+
+        radioAudio.src = songSelector.value;
+
+        function changeSong() {
+            radioAudio.src = songSelector.value;
+            radioAudio.play();
+        }
+
+        function togglePlayPause() {
+            if (radioAudio.paused) {
+                radioAudio.play();
+            }
+            else {
+                radioAudio.pause();
+            }
+        };
+
+        // Analog Clock Logic
+        function createClockMarkers() {
+            const face = document.getElementById('clock-face');
+            for (let i = 0; i < 12; i++) {
+                const marker = document.createElement('div');
+                marker.className = 'marker';
+                marker.style.transform = `translateX(-50%) rotate(${i * 30}deg)`;
+                face.appendChild(marker);
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours();
+
+            const secondsDeg = seconds * 6;
+            const minutesDeg = (minutes * 6) + (seconds * 0.1);
+            const hoursDeg = (hours * 30) + (minutes * 0.5);
+
+            document.getElementById('second-hand').style.transform = `translateX(-50%) rotate(${secondsDeg}deg)`;
+            document.getElementById('minute-hand').style.transform = `translateX(-50%) rotate(${minutesDeg}deg)`;
+            document.getElementById('hour-hand').style.transform = `translateX(-50%) rotate(${hoursDeg}deg)`;
+
+            const dateElement = document.getElementById('clock-date');
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            dateElement.innerText = now.toLocaleDateString('fa-IR', options);
+        }
+
+        createClockMarkers();
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+
+</html>
