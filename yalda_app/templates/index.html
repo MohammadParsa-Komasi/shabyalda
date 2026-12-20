@@ -793,7 +793,8 @@
                 const winCondition = Math.random() > 0.5;
 
                 if (winCondition) {
-                    messageEl.textContent = "گل! 🎉";
+                    messageEl.textContent = "🎉 آفرین! بردی!";
+                    messageEl.style.color = "#00ff00";
                     if (choice === 1) {
                         hand1El.textContent = "🌸";
                         hand2El.textContent = "🌑";
@@ -802,7 +803,8 @@
                         hand2El.textContent = "🌸";
                     }
                 } else {
-                    messageEl.textContent = "پوچ! 🌑";
+                    messageEl.textContent = "❌ ای بابا! باختی.";
+                    messageEl.style.color = "#ff0000";
                     if (choice === 1) {
                         hand1El.textContent = "🌑";
                         hand2El.textContent = "🌸";
@@ -816,19 +818,18 @@
                 resetBtn.style.display = 'inline-block';
             }
 
-            // اضافه کردن رویدادها با جلوگیری از انتشار کلیک به لایه‌های زیرین
             hand1El.addEventListener('click', function (event) {
-                event.stopPropagation(); // جلوگیری از حرکت مار
+                event.stopPropagation();
                 play(1);
             });
 
             hand2El.addEventListener('click', function (event) {
-                event.stopPropagation(); // جلوگیری از حرکت مار
+                event.stopPropagation();
                 play(2);
             });
 
             resetBtn.addEventListener('click', function (event) {
-                event.stopPropagation(); // جلوگیری از حرکت مار
+                event.stopPropagation();
                 startGame();
             });
 
