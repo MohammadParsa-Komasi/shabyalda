@@ -26,7 +26,7 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    "shabyalda.onrender.com",
+    "shabyalda-production.up.railway.app",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
