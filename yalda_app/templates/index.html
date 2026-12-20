@@ -29,10 +29,10 @@
             color: var(--yalda-gold);
             font-family: 'nazanin', sans-serif;
             overflow-x: hidden;
+            min-height: 100hv;
             margin: 0;
             padding: 0;
             width: 100%;
-            min-height: 100hv;
             overflow-y: auto;
             position: relative;
         }
@@ -603,6 +603,132 @@
         initGame();
     </script>
 
+    <!-- کادر آینه -->
+    <div id="smart-mirror" class="mirror-closed">
+        <div id="mirror-content">
+            <!-- وقتی دوربین بسته است، یک آیکون یا متن نشان می‌دهد -->
+            <div id="mirror-placeholder">
+                <span class="icon">🪞</span>
+                <p>آینه یلدا</p>
+            </div>
+            <!-- وقتی دوربین باز است، ویدیو اینجا نمایش داده می‌شود -->
+            <video id="mirror-video" autoplay playsinline></video>
+        </div>
+        <button id="mirror-btn">✨</button>
+    </div>
+
+
+    <style>
+        #smart-mirror {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            /* دایره‌ای باشد شیک‌تر است */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            /* افکت شیشه مات */
+            border: 2px solid var(--accent-gold, #ffd700);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        #mirror-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        #mirror-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* تصویر را داخل دایره پر می‌کند */
+            display: none;
+            /* در حالت عادی مخفی است */
+        }
+
+        #mirror-placeholder {
+            text-align: center;
+            color: var(--accent-gold, #ffd700);
+            font-size: 0.9rem;
+        }
+
+        #mirror-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent-gold, #ffd700);
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* وقتی آینه فعال است */
+        #smart-mirror.active {
+            width: 250px;
+            /* بزرگتر می‌شود وقتی باز می‌شود */
+            height: 250px;
+            border-radius: 20px;
+            /* از دایره به مستطیل گوشه‌گرد تبدیل شود */
+        }
+
+        #smart-mirror.active #mirror-video {
+            display: block;
+        }
+
+        #smart-mirror.active #mirror-placeholder {
+            display: none;
+        }
+    </style>
+
+    <script>
+        const mirror = document.getElementById('smart-mirror');
+        const mirrorBtn = document.getElementById('mirror-btn');
+        const video = document.getElementById('mirror-video');
+        let stream = null;
+
+        mirrorBtn.addEventListener('click', async () => {
+            // اگر آینه باز است، آن را ببند
+            if (mirror.classList.contains('active')) {
+                stopCamera();
+                mirror.classList.remove('active');
+            } else {
+                // اگر بسته است، دوربین را باز کن
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    video.srcObject = stream;
+                    mirror.classList.add('active');
+                } catch (err) {
+                    console.error("خطا در دسترسی به دوربین: ", err);
+                    alert("لطفاً اجازه دسترسی به دوربین را بدهید!");
+                }
+            }
+        });
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+            }
+        }
+
+    </script>
+
     <style>
         /* Mobile Responsive */
         @media screen and (max-width: 768px) {
@@ -710,9 +836,42 @@
                 width: 90%;
                 max-height: 85vh;
             }
+
+            #smart-mirror {
+                width: 70px;
+                /* در موبایل کوچک‌تر شود */
+                height: 70px;
+                bottom: 10px;
+                /* نزدیک‌تر به لبه پایین */
+                right: 10px;
+                border-width: 1.5px;
+            }
+
+            #smart-mirror.active {
+                width: 150px;
+                /* وقتی باز می‌شود در موبایل خیلی بزرگ نشود */
+                height: 150px;
+            }
+
+            #mirror-placeholder .mirror-icon {
+                font-size: 1.5rem;
+                /* کوچک‌تر شدن آیکون */
+            }
+
+            #mirror-placeholder p {
+                font-size: 0.5rem;
+                /* کوچک‌تر شدن متن */
+            }
+
+            #mirror-btn {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+                bottom: 5px;
+                right: 5px;
+            }
         }
     </style>
-
 
 </body>
 
