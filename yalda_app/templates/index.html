@@ -27,7 +27,7 @@
             padding: 0;
             background: radial-gradient(circle, var(--deep-red) 0%, var(--dark-bg) 100%);
             color: var(--yalda-gold);
-            font-family: 'nazanin', sans-serif;
+            font-family: 'Nazanin', sans-serif;
             overflow-x: hidden;
             min-height: 100hv;
             margin: 0;
@@ -699,54 +699,46 @@
 
     </script>
 
-    <div id="gol-or-pooch" class="game-container">
-        <div id="game-message">انتخاب کن!</div>
-
+    <div class="game-container">
+        <div id="game-message">یکی را انتخاب کن...</div>
         <div class="hands-wrapper">
-            <div class="hand-item" onclick="play(0)">
-                <div class="hand-icon">🤚</div>
-            </div>
-            <div class="hand-item" onclick="play(1)">
-                <div class="hand-icon">🤚</div>
-            </div>
+            <div class="hand-item" id="hand1">👊</div>
+            <div class="hand-item" id="hand2">👊</div>
         </div>
-
-        <button id="reset-game" onclick="resetGame()" style="display:none;">دوباره بازی کن</button>
+        <button id="reset-game">دوباره</button>
     </div>
-
-
 
     <style>
         .game-container {
             position: fixed;
-            bottom: 30px;
+            bottom: 5px;
             right: 30px;
-            width: 260px;
+            width: 280px;
             background: rgba(15, 15, 15, 0.85);
             backdrop-filter: blur(12px);
             border: 3px solid #ffd700;
             border-radius: 20px;
-            padding: 20px;
+            padding: 25px;
             text-align: center;
             font-family: Tahoma, sans-serif;
             color: white;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-            z-index: 9999;
+            z-index: 200;
         }
 
         #game-message {
-            font-size: 1.1rem;
+            font-size: 1.4rem;
             color: #ffd700;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             font-weight: bold;
-            min-height: 25px;
+            min-height: 35px;
         }
 
         .hands-wrapper {
             display: flex;
             justify-content: space-around;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .hand-item {
@@ -756,12 +748,11 @@
         }
 
         .hand-item:hover {
-            transform: scale(1.15);
+            transform: scale(1.2);
         }
 
-        .hand-icon {
-            font-size: 3.5rem;
-            line-height: 1;
+        .hand-item {
+            font-size: 3rem;
         }
 
         #reset-game {
@@ -769,67 +760,79 @@
             color: #111;
             border: none;
             border-radius: 8px;
-            padding: 8px 16px;
-            font-size: 0.9rem;
+            padding: 10px 20px;
+            font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
-            transition: background 0.2s;
-            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
-        }
-
-        #reset-game:hover {
-            background: #ffcc00;
+            display: none;
         }
     </style>
 
     <script>
-        let winningHand = null;
-        let isGameOver = false;
+        const gameContainer = document.querySelector('.game-container');
 
-        function play(choice) {
-            if (isGameOver) return;
+        if (gameContainer) {
+            const messageEl = gameContainer.querySelector('#game-message');
+            const hand1El = gameContainer.querySelector('#hand1');
+            const hand2El = gameContainer.querySelector('#hand2');
+            const resetBtn = gameContainer.querySelector('#reset-game');
 
-            winningHand = Math.floor(Math.random() * 2);
-            isGameOver = true;
+            let isGameOver = false;
 
-            const handIcons = document.querySelectorAll('.hand-icon');
-            const messageEl = document.getElementById('game-message');
-            const resetBtn = document.getElementById('reset-game');
-
-            handIcons.forEach((icon, index) => {
-                if (index === winningHand) {
-                    icon.innerText = "🌸";
-                } else {
-                    icon.innerText = "🌑";
-                }
-            });
-
-            if (choice === winningHand) {
-                messageEl.innerText = "🎉 آفرین! بردی!";
-                messageEl.style.color = "#00ff00";
-            } else {
-                messageEl.innerText = "❌ ای بابا! باختی.";
-                messageEl.style.color = "#ff4444";
+            function startGame() {
+                isGameOver = false;
+                messageEl.textContent = "یکی را انتخاب کن...";
+                hand1El.textContent = "👊";
+                hand2El.textContent = "👊";
+                resetBtn.style.display = 'none';
             }
 
-            resetBtn.style.display = "inline-block";
-        }
+            function play(choice) {
+                if (isGameOver) return;
 
-        function resetGame() {
-            isGameOver = false;
-            winningHand = null;
+                const winCondition = Math.random() > 0.5;
 
-            const handIcons = document.querySelectorAll('.hand-icon');
-            const messageEl = document.getElementById('game-message');
-            const resetBtn = document.getElementById('reset-game');
+                if (winCondition) {
+                    messageEl.textContent = "گل! 🎉";
+                    if (choice === 1) {
+                        hand1El.textContent = "🌸";
+                        hand2El.textContent = "🌑";
+                    } else {
+                        hand1El.textContent = "🌑";
+                        hand2El.textContent = "🌸";
+                    }
+                } else {
+                    messageEl.textContent = "پوچ! 🌑";
+                    if (choice === 1) {
+                        hand1El.textContent = "🌑";
+                        hand2El.textContent = "🌸";
+                    } else {
+                        hand1El.textContent = "🌸";
+                        hand2El.textContent = "🌑";
+                    }
+                }
 
-            handIcons.forEach(icon => {
-                icon.innerText = "🤚";
+                isGameOver = true;
+                resetBtn.style.display = 'inline-block';
+            }
+
+            // اضافه کردن رویدادها با جلوگیری از انتشار کلیک به لایه‌های زیرین
+            hand1El.addEventListener('click', function (event) {
+                event.stopPropagation(); // جلوگیری از حرکت مار
+                play(1);
             });
 
-            messageEl.innerText = "انتخاب کن!";
-            messageEl.style.color = "#ffd700";
-            resetBtn.style.display = "none";
+            hand2El.addEventListener('click', function (event) {
+                event.stopPropagation(); // جلوگیری از حرکت مار
+                play(2);
+            });
+
+            resetBtn.addEventListener('click', function (event) {
+                event.stopPropagation(); // جلوگیری از حرکت مار
+                startGame();
+            });
+
+            startGame();
         }
     </script>
 
