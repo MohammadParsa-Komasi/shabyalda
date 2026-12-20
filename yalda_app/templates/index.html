@@ -64,17 +64,17 @@
 
     <div class="container">
         <div id="yalda-table">
-            <!-- کتاب حافظ -->
+            <!-- hafiz -->
             <div class="item-card" id="hafiz">
                 <img src="{% static 'images/hafez/hafez.png' %}" alt="کتاب حافظ">
                 <p>فال حافظ</p>
             </div>
-            <!-- انار -->
+            <!-- anar -->
             <div class="item-card" id="pomegranate">
                 <img src="{% static 'images/back/anar.png' %}" alt="انار">
                 <p>انار</p>
             </div>
-            <!-- آجیل -->
+            <!-- ajil -->
             <div class="item-card" id="nuts">
                 <img src="{% static 'images/back/background_removed_image.png' %}" alt="آجیل">
                 <p>آجیل</p>
@@ -100,7 +100,6 @@
                 <h2 id="modal-title">عنوان</h2>
             </div>
             <div id="modal-body">
-                <!-- محتوا -->
             </div>
         </div>
     </div>
@@ -134,13 +133,6 @@
         </div>
         <div id="clock-date">... در حال بارگذاری</div>
     </div>
-
-    <!-- Footer 
-    <footer
-        style="width: 100; text-align: center; padding: 100px; font-size: 20px; color: #77ff00; margin-top: auto; border-top: 1px solid rgba(0, 0, 0, 0.2); font-family: Nazanin; border: #bc0808 4px; text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);">
-        Created for 101.
-    </footer>
-    -->
 
     <script>
         // 1. Model Logic
@@ -309,7 +301,6 @@
                 });
             }
 
-            // تابع اصلی برای ارتباط با سرور جنگو و گرفتن فال حافظ
             function fetchHafezFal() {
                 fetch('/get-hafez-fal/')
                     .then(response => response.json())
@@ -317,7 +308,6 @@
                         if (data.error) {
                             console.error(data.error);
                         } else {
-                            // پیدا کردن محل نمایش شعر در کارت حافظ و قرار دادن متن جدید
                             const falDisplay = document.querySelector('#hafiz p');
                             if (falDisplay) {
                                 falDisplay.innerText = data.content;
@@ -329,8 +319,6 @@
         });
 
     </script>
-
-
 
     <!-- Game -->
 
@@ -366,15 +354,12 @@
     </div>
 
     <style>
-        /* کادر گوشی به صورت افقی */
         #mini-phone {
             position: fixed;
             bottom: -30px;
             left: 140px;
             width: 600px;
-            /* عرض بیشتر برای حالت افقی */
             height: 260px;
-            /* ارتفاع کمتر */
             background-color: #222;
             border: 4px solid #ffd700;
             border-radius: 30px;
@@ -401,7 +386,6 @@
             overflow: hidden;
         }
 
-        /* چیدمان اصلی: بازی در چپ، کنترل‌ها در راست */
         #game-layout {
             display: flex;
             width: 100%;
@@ -442,7 +426,6 @@
             margin-top: 3px;
         }
 
-        /* استایل دکمه‌های کنترل */
         .control-row {
             display: flex;
             gap: 5px;
@@ -481,7 +464,6 @@
     </style>
 
     <script>
-        // منطق بازی (بدون تغییر در اصول، فقط هماهنگ با ابعاد جدید)
         const canvas = document.getElementById("snakeCanvas");
         const ctx = canvas.getContext("2d");
         const scoreEl = document.getElementById("score");
@@ -603,15 +585,12 @@
         initGame();
     </script>
 
-    <!-- کادر آینه -->
     <div id="smart-mirror" class="mirror-closed">
         <div id="mirror-content">
-            <!-- وقتی دوربین بسته است، یک آیکون یا متن نشان می‌دهد -->
             <div id="mirror-placeholder">
                 <span class="icon">🪞</span>
                 <p>آینه یلدا</p>
             </div>
-            <!-- وقتی دوربین باز است، ویدیو اینجا نمایش داده می‌شود -->
             <video id="mirror-video" autoplay playsinline></video>
         </div>
         <button id="mirror-btn">✨</button>
@@ -626,10 +605,8 @@
             width: 150px;
             height: 150px;
             border-radius: 50%;
-            /* دایره‌ای باشد شیک‌تر است */
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
-            /* افکت شیشه مات */
             border: 2px solid var(--accent-gold, #ffd700);
             box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
             overflow: hidden;
@@ -653,9 +630,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            /* تصویر را داخل دایره پر می‌کند */
             display: none;
-            /* در حالت عادی مخفی است */
         }
 
         #mirror-placeholder {
@@ -678,13 +653,10 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
 
-        /* وقتی آینه فعال است */
         #smart-mirror.active {
             width: 250px;
-            /* بزرگتر می‌شود وقتی باز می‌شود */
             height: 250px;
             border-radius: 20px;
-            /* از دایره به مستطیل گوشه‌گرد تبدیل شود */
         }
 
         #smart-mirror.active #mirror-video {
@@ -703,12 +675,10 @@
         let stream = null;
 
         mirrorBtn.addEventListener('click', async () => {
-            // اگر آینه باز است، آن را ببند
             if (mirror.classList.contains('active')) {
                 stopCamera();
                 mirror.classList.remove('active');
             } else {
-                // اگر بسته است، دوربین را باز کن
                 try {
                     stream = await navigator.mediaDevices.getUserMedia({ video: true });
                     video.srcObject = stream;
@@ -727,6 +697,140 @@
             }
         }
 
+    </script>
+
+    <div id="gol-or-pooch" class="game-container">
+        <div id="game-message">انتخاب کن!</div>
+
+        <div class="hands-wrapper">
+            <div class="hand-item" onclick="play(0)">
+                <div class="hand-icon">🤚</div>
+            </div>
+            <div class="hand-item" onclick="play(1)">
+                <div class="hand-icon">🤚</div>
+            </div>
+        </div>
+
+        <button id="reset-game" onclick="resetGame()" style="display:none;">دوباره بازی کن</button>
+    </div>
+
+
+
+    <style>
+        .game-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 260px;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border: 3px solid #ffd700;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            font-family: Tahoma, sans-serif;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            z-index: 9999;
+        }
+
+        #game-message {
+            font-size: 1.1rem;
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-weight: bold;
+            min-height: 25px;
+        }
+
+        .hands-wrapper {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .hand-item {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            padding: 10px;
+        }
+
+        .hand-item:hover {
+            transform: scale(1.15);
+        }
+
+        .hand-icon {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+
+        #reset-game {
+            background: #ffd700;
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        #reset-game:hover {
+            background: #ffcc00;
+        }
+    </style>
+
+    <script>
+        let winningHand = null;
+        let isGameOver = false;
+
+        function play(choice) {
+            if (isGameOver) return;
+
+            winningHand = Math.floor(Math.random() * 2);
+            isGameOver = true;
+
+            const handIcons = document.querySelectorAll('.hand-icon');
+            const messageEl = document.getElementById('game-message');
+            const resetBtn = document.getElementById('reset-game');
+
+            handIcons.forEach((icon, index) => {
+                if (index === winningHand) {
+                    icon.innerText = "🌸";
+                } else {
+                    icon.innerText = "🌑";
+                }
+            });
+
+            if (choice === winningHand) {
+                messageEl.innerText = "🎉 آفرین! بردی!";
+                messageEl.style.color = "#00ff00";
+            } else {
+                messageEl.innerText = "❌ ای بابا! باختی.";
+                messageEl.style.color = "#ff4444";
+            }
+
+            resetBtn.style.display = "inline-block";
+        }
+
+        function resetGame() {
+            isGameOver = false;
+            winningHand = null;
+
+            const handIcons = document.querySelectorAll('.hand-icon');
+            const messageEl = document.getElementById('game-message');
+            const resetBtn = document.getElementById('reset-game');
+
+            handIcons.forEach(icon => {
+                icon.innerText = "🤚";
+            });
+
+            messageEl.innerText = "انتخاب کن!";
+            messageEl.style.color = "#ffd700";
+            resetBtn.style.display = "none";
+        }
     </script>
 
     <style>
@@ -765,7 +869,6 @@
                 height: 110px;
             }
 
-            /* Radio */
             #yalda-radio {
                 position: relative;
                 top: auto;
@@ -776,7 +879,6 @@
                 box-sizing: border-box;
             }
 
-            /* Clock */
             #clock-wrapper {
                 position: relative;
                 top: auto;
@@ -794,7 +896,6 @@
                 transform-origin: 0 75px;
             }
 
-            /* Snake Game */
             #mini-phone {
                 position: relative;
                 bottom: auto;
@@ -831,7 +932,6 @@
                 width: 40px !important;
             }
 
-            /* Modal */
             .modal-content {
                 width: 90%;
                 max-height: 85vh;
@@ -839,28 +939,23 @@
 
             #smart-mirror {
                 width: 70px;
-                /* در موبایل کوچک‌تر شود */
                 height: 70px;
                 bottom: 10px;
-                /* نزدیک‌تر به لبه پایین */
                 right: 10px;
                 border-width: 1.5px;
             }
 
             #smart-mirror.active {
                 width: 150px;
-                /* وقتی باز می‌شود در موبایل خیلی بزرگ نشود */
                 height: 150px;
             }
 
             #mirror-placeholder .mirror-icon {
                 font-size: 1.5rem;
-                /* کوچک‌تر شدن آیکون */
             }
 
             #mirror-placeholder p {
                 font-size: 0.5rem;
-                /* کوچک‌تر شدن متن */
             }
 
             #mirror-btn {
@@ -869,6 +964,32 @@
                 font-size: 0.8rem;
                 bottom: 5px;
                 right: 5px;
+            }
+
+
+            .game-container {
+                position: relative;
+                width: min(95%, 300px);
+                margin: 20px auto;
+                bottom: auto;
+                right: auto;
+                left: auto;
+                padding: 15px;
+                border-width: 2px;
+            }
+
+            #game-message {
+                font-size: 1rem;
+                margin-bottom: 10px;
+            }
+
+            .hand-icon {
+                font-size: 3rem;
+            }
+
+            #reset-game {
+                font-size: 0.8rem;
+                padding: 6px 12px;
             }
         }
     </style>
