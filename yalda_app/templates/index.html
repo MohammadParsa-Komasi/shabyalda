@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>شب یلدا | جشن شب یلدا</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <style>
         :root {
             --yalda-red: #ff4d4d;
@@ -15,14 +16,27 @@
             --accent-gold: #d4af37;
         }
 
+        html {
+            scroll-behavior: smooth;
+            /* اسکرول نرم و روان */
+        }
+
         body {
             margin: 0;
             padding: 0;
             background: radial-gradient(circle, var(--deep-red) 0%, var(--dark-bg) 100%);
             color: var(--yalda-gold);
             font-family: 'nazanin', sans-serif;
-            min-height: 100vh;
             overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-height: 20000px;
+            /* ارتفاع حداقل به اندازه صفحه، اما اجازه رشد میده */
+            /* جلوگیری از اسکرول افقی اضافی */
+            overflow-y: auto;
+            /* فعال کردن اسکرول عمودی مثل همه سایت‌ها */
+            position: relative;
         }
 
         /* background image styling */
@@ -37,264 +51,6 @@
             background-position: center;
             opacity: 0.6;
             z-index: -1;
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        header h1 {
-            font-size: 3.5rem;
-            color: var(--yalda-gold);
-            text-shadow: 0 0 20px var(--yalda-red);
-            margin-bottom: 10px;
-        }
-
-        /* Yalda Table (Items Grid) */
-        .container {
-            display: flex;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        #yalda-table {
-            display: flex;
-            gap: 40px;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 1200px;
-        }
-
-        .item-card {
-            width: 150px;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-
-        .item-card img {
-            width: 150px;
-            height: 150px;
-            border-radius: 30%;
-            border: 2px solid var(--accent-gold);
-            object-fit: cover;
-            box-shadow: 0 0 15px var(--yalda-red);
-        }
-
-        .item-card:hover {
-            transform: scale(1.1) rotate(3deg);
-        }
-
-        .item-card p {
-            margin-top: 15px;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        /* MODAL STYLING (Fixed) */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 10000;
-        }
-
-        .modal-content {
-            background: rgba(44, 0, 30, 0.9);
-            color: #ef9a19;
-            width: 90%;
-            max-width: 500px;
-            border-radius: 20px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            max-height: 80vh;
-            box-shadow: 0 0 30px var(--yalda-red);
-            overflow: hidden;
-        }
-
-        .modal-header {
-            padding: 20px;
-            text-align: center;
-            border-bottom: 1px solid #eee;
-        }
-
-        #modal-title {
-            margin: 0;
-            font-size: 1.5rem;
-            color: var(--deep-red);
-        }
-
-        #modal-body {
-            padding: 20px;
-            overflow-y: auto;
-            text-align: center;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            white-space: pre-line;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 10px;
-            left: 15px;
-            font-size: 30px;
-            background: none;
-            border: none;
-            color: #333;
-            cursor: pointer;
-            z-index: 10001;
-        }
-
-        /* RADIO PLAYER (Right side) */
-        #yalda-radio {
-            position: fixed;
-            right: 25px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(44, 0, 30, 0.9);
-            border: 2px solid #ff4d4d;
-            padding: 15px;
-            border-radius: 25px;
-            text-align: center;
-            box-shadow: 0 0 25px rgba(0, 0 0, 0.6);
-            z-index: 100;
-            width: 180px;
-        }
-
-        #yalda-radio img {
-            width: 90px;
-            height: 90px;
-            object-fit: contain;
-            margin-bottom: 10px;
-            filter: drop-shadow(0 0 5px #ff4d4d);
-        }
-
-        #yalda-radio h3 {
-            margin: 0 0 10px 0;
-            font-size: 15px;
-            color: #ff4d4d;
-        }
-
-        .radio-btn,
-        .radio-select {
-            background: #3a0028;
-            border: 1px solid #ff4d4d;
-            color: #f3e5ab;
-            padding: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: 'Tahoma', sans-serif;
-            text-align: center;
-            margin-top: 8px;
-            width: 100%;
-        }
-
-        .radio-btn {
-            background: #ff4d4d;
-            color: white;
-            font-weight: bold;
-        }
-
-        .radio-btn:hover {
-            background: #ff6b6b;
-        }
-
-        /* CLOCK (Left side) */
-        #clock-wrapper {
-            position: fixed;
-            left: 30px;
-            top: 50%;
-            transform: translatey(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            z-index: 100;
-        }
-
-        #clock-container {
-            width: 180px;
-            height: 180px;
-            background: radial-gradient(circle, #5c0024, #2c001e);
-            border: 6px solid #d4af37;
-            border-radius: 50%;
-            position: relative;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .clock-face {
-            position: relative;
-            width: 100%;
-            height: 100%;
-        }
-
-        .hand {
-            position: absolute;
-            bottom: 50%;
-            left: 50%;
-            transform-origin: bottom;
-            border-radius: 10px;
-            transform: translateX(-50%);
-        }
-
-        .hour-hand {
-            width: 6px;
-            height: 45px;
-            background-color: #f3e5ab;
-            z-index: 3;
-        }
-
-        .minute-hand {
-            width: 4px;
-            height: 65px;
-            background-color: #ff4d4d;
-            z-index: 2;
-        }
-
-        .second-hand {
-            width: 2px;
-            height: 75px;
-            background-color: #d4af37;
-            z-index: 1;
-        }
-
-        .center-dot {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 12px;
-            height: 12px;
-            background-color: #d4af37;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 10;
-        }
-
-        .marker {
-            position: absolute;
-            width: 2px;
-            height: 10px;
-            background: #d4af37;
-            left: 50%;
-            transform-origin: 0 90px;
-        }
-
-        #clock-date {
-            margin-top: 15px;
-            font-size: 14px;
-            color: #ffc400;
-            font-weight: bold;
-            text-align: center;
-            width: 200px;
-            text-shadow: 1px 1px 3px black;
         }
     </style>
 </head>
@@ -325,6 +81,16 @@
                 <img src="{% static 'images/back/background_removed_image.png' %}" alt="آجیل">
                 <p>آجیل</p>
             </div>
+        </div>
+    </div>
+
+    <div id="egg-animation-overlay">
+        <div id="animation-content">
+            <div id="main-image-wrapper">
+                <img src="{% static 'images/back/ajil_ajil.png' %}" id="target-image">
+                <div id="fist-element">👊</div>
+            </div>
+            <div id="bottom-text">برا بقیه هم بزار</div>
         </div>
     </div>
 
@@ -507,7 +273,340 @@
         createClockMarkers();
         setInterval(updateClock, 1000);
         updateClock();
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const nutsButton = document.getElementById('nuts'); // دکمه آجیل
+            const overlay = document.getElementById('egg-animation-overlay');
+            const container = document.getElementById('animation-content');
+            const text = document.getElementById('bottom-text');
+
+            if (nutsButton) {
+                nutsButton.addEventListener('click', function (event) {
+                    // ۱. جلوگیری از رفرش شدن صفحه یا خطای پیش‌فرض
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    // ۲. ریست کردن انیمیشن برای کلیک‌های بعدی
+                    overlay.style.display = 'flex';
+                    container.classList.remove('punching', 'punched');
+                    text.classList.remove('show-text');
+
+                    // ۳. شروع انیمیشن (بعد از ۱ ثانیه)
+                    setTimeout(() => {
+                        container.classList.add('punching');
+
+                        // ۴. لحظه برخورد مشت و ظاهر شدن متن (بعد از ۳۰۰ میلی‌ثانیه)
+                        setTimeout(() => {
+                            container.classList.add('punched');
+                            text.classList.add('show-text');
+
+                            // ۵. بعد از ۲ ثانیه مکث، انیمیشن بسته می‌شود و شعر جدید گرفته می‌شود
+                            setTimeout(() => {
+                                overlay.style.display = 'none'; // بستن صفحه انیمیشن
+                                fetchHafezFal(); // صدا زدن تابع دریافت شعر از سرور
+                            }, 2000);
+
+                        }, 300);
+                    }, 1000);
+                });
+            }
+
+            // تابع اصلی برای ارتباط با سرور جنگو و گرفتن فال حافظ
+            function fetchHafezFal() {
+                fetch('/get-hafez-fal/')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            console.error(data.error);
+                        } else {
+                            // پیدا کردن محل نمایش شعر در کارت حافظ و قرار دادن متن جدید
+                            const falDisplay = document.querySelector('#hafiz p');
+                            if (falDisplay) {
+                                falDisplay.innerText = data.content;
+                            }
+                        }
+                    })
+                    .catch(error => console.error('خطا در ارتباط با سرور:', error));
+            }
+        });
+
     </script>
+
+
+
+    <!-- Game -->
+
+    <div id="mini-phone">
+        <div id="phone-notch"></div>
+        <div id="phone-screen">
+
+            <div id="game-layout">
+
+                <div id="game-side">
+                    <div id="game-header">SNAKE</div>
+                    <canvas id="snakeCanvas" width="200" height="130"></canvas>
+                    <div id="score-board">Score: <span id="score">0</span></div>
+                </div>
+
+
+                <div id="controls-side">
+                    <div class="control-row">
+                        <button class="ctrl-btn" onclick="changeDirection('UP')">▲</button>
+                    </div>
+                    <div class="control-row">
+                        <button class="ctrl-btn" onclick="changeDirection('LEFT')">◀</button>
+                        <button id="btn-restart" onclick="resetGame()">🔄</button>
+                        <button class="ctrl-btn" onclick="changeDirection('RIGHT')">▶</button>
+                    </div>
+                    <div class="control-row">
+                        <button class="ctrl-btn" onclick="changeDirection('DOWN')">▼</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <style>
+        /* کادر گوشی به صورت افقی */
+        #mini-phone {
+            position: fixed;
+            bottom: -30px;
+            left: 140px;
+            width: 600px;
+            /* عرض بیشتر برای حالت افقی */
+            height: 260px;
+            /* ارتفاع کمتر */
+            background-color: #222;
+            border: 4px solid #ffd700;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 1);
+            z-index: -1;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        #phone-notch {
+            width: 80px;
+            height: 3px;
+            background-color: #444;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            align-self: center;
+        }
+
+        #phone-screen {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        /* چیدمان اصلی: بازی در چپ، کنترل‌ها در راست */
+        #game-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        #game-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #controls-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #game-header {
+            color: #ffd700;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        #snakeCanvas {
+            background-color: #111;
+            border: 1px solid #333;
+            display: block;
+        }
+
+        #score-board {
+            color: #00ff00;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* استایل دکمه‌های کنترل */
+        .control-row {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .ctrl-btn {
+            background-color: #ffd700 !important;
+            color: #000 !important;
+            border: none !important;
+            border-radius: 6px !important;
+            width: 60px !important;
+            height: 40px !important;
+            font-size: 20px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            box-shadow: 0 3px 0 #b8860b;
+        }
+
+        .ctrl-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b8860b;
+        }
+
+        #btn-restart {
+            background-color: #fff !important;
+            width: 45px !important;
+            height: 40px !important;
+            font-size: 18px !important;
+            border-radius: 6px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-shadow: 0 3px 0 #ccc !important;
+        }
+    </style>
+
+    <script>
+        // منطق بازی (بدون تغییر در اصول، فقط هماهنگ با ابعاد جدید)
+        const canvas = document.getElementById("snakeCanvas");
+        const ctx = canvas.getContext("2d");
+        const scoreEl = document.getElementById("score");
+
+        const gridSize = 10;
+        let snake = [];
+        let food = {};
+        let dx = gridSize;
+        let dy = 0;
+        let score = 0;
+        let gameInterval = null;
+        let isGameRunning = false;
+
+        function initGame() {
+            snake = [
+                { x: 40, y: 60 },
+                { x: 30, y: 60 },
+                { x: 20, y: 60 }
+            ];
+            score = 0;
+            scoreEl.innerText = score;
+            dx = gridSize;
+            dy = 0;
+            createFood();
+        }
+
+        function createFood() {
+            food = {
+                x: Math.floor(Math.random() * (canvas.width / gridSize)) * gridSize,
+                y: Math.floor(Math.random() * (canvas.height / gridSize)) * gridSize
+            };
+        }
+
+        function resetGame() {
+            if (gameInterval) clearInterval(gameInterval);
+            initGame();
+            gameInterval = setInterval(main, 120);
+            isGameRunning = true;
+        }
+
+        function main() {
+            if (hasGameEnded()) {
+                clearInterval(gameInterval);
+                isGameRunning = false;
+                alert("Game Over! Score: " + score);
+                return;
+            }
+
+            setTimeout(() => {
+                clearCanvas();
+                drawFood();
+                moveSnake();
+                drawSnake();
+            }, 100);
+        }
+
+        function clearCanvas() {
+            ctx.fillStyle = "#111";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function drawSnake() {
+            ctx.fillStyle = "#ffd700";
+            snake.forEach(part => {
+                ctx.fillRect(part.x, part.y, gridSize - 2, gridSize - 2);
+            });
+        }
+
+        function moveSnake() {
+            const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+            snake.unshift(head);
+
+            if (snake[0].x === food.x && snake[0].y === food.y) {
+                score += 10;
+                scoreEl.innerText = score;
+                createFood();
+            } else {
+                snake.pop();
+            }
+        }
+
+        function drawFood() {
+            ctx.fillStyle = "#ff4d4d";
+            ctx.fillRect(food.x, food.y, gridSize - 2, gridSize - 2);
+        }
+
+        function hasGameEnded() {
+            const hitLeftWall = snake[0].x < 0;
+            const hitRightWall = snake[0].x >= canvas.width;
+            const hitToptWall = snake[0].y < 0;
+            const hitBottomWall = snake[0].y >= canvas.height;
+
+            if (hitLeftWall || hitRightWall || hitToptWall || hitBottomWall) return true;
+
+            for (let i = 4; i < snake.length; i++) {
+                if (snake[i].x === snake[0].x && snake[i].y === snake[0].y) return true;
+            }
+            return false;
+        }
+
+        function changeDirection(direction) {
+            if (!isGameRunning) return;
+
+            if (direction === 'LEFT' && dx === 0) {
+                dx = -gridSize;
+                dy = 0;
+            } else if (direction === 'RIGHT' && dx === 0) {
+                dx = gridSize;
+                dy = 0;
+            } else if (direction === 'UP' && dy === 0) {
+                dy = -gridSize;
+                dx = 0;
+            } else if (direction === 'DOWN' && dy === 0) {
+                dy = gridSize;
+                dx = 0;
+            }
+        }
+
+        initGame();
+    </script>
+
+
+
 </body>
 
 </html>

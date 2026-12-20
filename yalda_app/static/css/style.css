@@ -1,0 +1,353 @@
+
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    color: var(--yalda-gold);
+    text-shadow: 0 0 20px var(--yalda-red);
+    margin-bottom: 10px;
+}
+
+/* Yalda Table (Items Grid) */
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+#yalda-table {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
+}
+
+.item-card {
+    width: 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.item-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 30%;
+    border: 2px solid var(--accent-gold);
+    object-fit: cover;
+    box-shadow: 0 0 15px var(--yalda-red);
+}
+
+.item-card:hover {
+    transform: scale(1.1) rotate(3deg);
+}
+
+.item-card p {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* MODAL STYLING (Fixed) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.modal-content {
+    background: rgba(44, 0, 30, 0.9);
+    color: #ef9a19;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    box-shadow: 0 0 30px var(--yalda-red);
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+#modal-title {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--deep-red);
+}
+
+#modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 30px;
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    z-index: 10001;
+}
+
+/* RADIO PLAYER (Right side) */
+#yalda-radio {
+    position: fixed;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(44, 0, 30, 0.9);
+    border: 2px solid #ff4d4d;
+    padding: 15px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0, 0 0, 0.6);
+    z-index: 100;
+    width: 180px;
+}
+
+#yalda-radio img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 5px #ff4d4d);
+}
+
+#yalda-radio h3 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    color: #ff4d4d;
+}
+
+.radio-btn,
+.radio-select {
+    background: #3a0028;
+    border: 1px solid #ff4d4d;
+    color: #f3e5ab;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Tahoma', sans-serif;
+    text-align: center;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.radio-btn {
+    background: #ff4d4d;
+    color: white;
+    font-weight: bold;
+}
+
+.radio-btn:hover {
+    background: #ff6b6b;
+}
+
+/* CLOCK (Left side) */
+#clock-wrapper {
+    position: fixed;
+    left: 30px;
+    top: 50%;
+    transform: translatey(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+}
+
+#clock-container {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, #5c0024, #2c001e);
+    border: 6px solid #d4af37;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.clock-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    border-radius: 10px;
+    transform: translateX(-50%);
+}
+
+.hour-hand {
+    width: 6px;
+    height: 45px;
+    background-color: #f3e5ab;
+    z-index: 3;
+}
+
+.minute-hand {
+    width: 4px;
+    height: 65px;
+    background-color: #ff4d4d;
+    z-index: 2;
+}
+
+.second-hand {
+    width: 2px;
+    height: 75px;
+    background-color: #d4af37;
+    z-index: 1;
+}
+
+.center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background-color: #d4af37;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.marker {
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: #d4af37;
+    left: 50%;
+    transform-origin: 0 90px;
+}
+
+#clock-date {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ffc400;
+    font-weight: bold;
+    text-align: center;
+    width: 200px;
+    text-shadow: 1px 1px 3px black;
+}
+
+
+
+
+#egg-animation-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    /* پس‌زمینه سیاه نیمه‌شفاف */
+    display: none;
+    /* در ابتدا کلاً غایب است */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    /* بالاتر از همه چیز */
+}
+
+#animation-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#main-image-wrapper {
+    position: relative;
+    width: 250px;
+    height: 250px;
+}
+
+#target-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+#fist-element {
+    position: absolute;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    display: none;
+}
+
+#bottom-text {
+    margin-top: 30px;
+    font-size: 1.8rem;
+    color: #ffd700;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* انیمیشن‌ها */
+@keyframes punch-move {
+    0% {
+        top: -150px;
+    }
+
+    100% {
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(2px, 1px) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-2px, -2px) rotate(1deg);
+    }
+
+    100% {
+        transform: translate(2px, 2px) rotate(-1deg);
+    }
+}
+
+.punching #fist-element {
+    display: block;
+    animation: punch-move 0.3s forwards ease-in;
+}
+
+.punched #target-image {
+    animation: shake 0.1s infinite;
+}
+
+.show-text {
+    opacity: 1 !important;
+}
